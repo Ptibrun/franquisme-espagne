@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Du franquisme à la démocratie : Espagne, 1936–1982</title>
+<meta name="claude:search" content="Site interactif d’histoire de plus de dix étapes sur l’Espagne de 1936 à 1982, pour un exposé de 15 à 20 minutes : guerre civile, dictature franquiste, Transition démocratique, Constitution de 1978. Les éléments se révèlent au clic ou au clavier, avec le texte à lire pour deux orateurs, deux quiz, une liste de sources, une politique de confidentialité et un bandeau cookies. Fond dégradé bleu et violet, avec un bouton pour passer du thème sombre au thème clair.">
+<meta name="description" content="Du franquisme à la démocratie : l’Espagne de 1936 à 1982 en plus de dix étapes interactives, avec quiz, sources et textes d’exposé.">
+<meta property="og:title" content="Du franquisme à la démocratie : Espagne, 1936–1982">
+<meta property="og:description" content="Guerre civile, dictature, Transition et Constitution de 1978 : un exposé interactif avec quiz et sources.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1c1156">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0f2e;--fg:#f4f5ff;--mut:#c9cdf0;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.2);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0f2e;--fg:#f4f5ff;--mut:#c9cdf0;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.2);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0f2e;--fg:#f4f5ff;--mut:#c9cdf0;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.2);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 600px at 10% -5%,#3a4ff0 0,transparent 60%),radial-gradient(800px 700px at 100% 30%,#7b3ff2 0,transparent 55%),linear-gradient(180deg,#0b1038,#1c1156 55%,#0c0f2e);background-color:var(--bg);background-attachment:fixed;color:var(--fg);font:1.05rem/1.55 "Bricolage Grotesque",system-ui,"Segoe UI",sans-serif}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:3px;padding:env(safe-area-inset-top,0px) 0 0;background:var(--bg)}
+.bar a{flex:1;height:8px;background:var(--c);opacity:.3;transition:opacity .2s,height .2s}
+.bar a.on{opacity:1;height:14px}
+.bar a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.slide{min-height:100svh;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:5.5rem clamp(1.2rem,6vw,6rem) 6rem;border-bottom:1px solid var(--line)}
+.lc{display:grid;gap:.7rem;justify-items:start;align-content:center}
+.who{display:inline-block;border:2px solid var(--era);border-radius:99px;padding:.2rem .85rem;font-weight:600;font-size:.9rem}
+.yr{font-weight:800;font-size:clamp(4.5rem,15vw,12rem);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--era);transition:color .6s}
+.yr.w{font-size:clamp(3.2rem,9vw,7.5rem)}
+.slide.on .yr{color:var(--era)}
+.sub{font-size:1.15rem;font-weight:600;color:var(--mut)}
+.cnt{font-size:.95rem;color:var(--mut)}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 .8rem}
+h1{font-size:clamp(2.6rem,8vw,6.5rem)}
+h2{font-size:clamp(1.8rem,4vw,3.1rem)}
+.lead{max-width:60ch;margin:0 0 1.4rem;color:var(--mut);font-size:1.15rem}
+.hero{grid-template-columns:1fr}
+.hint{color:var(--mut);margin-top:2rem}
+.it{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;margin-bottom:.7rem;overflow:hidden;transition:border-color .25s}
+.it.open{border-color:var(--era)}
+.it>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:1rem;width:100%;padding:1rem 1.2rem;cursor:pointer;font-weight:700;font-size:1.15rem}
+.it>button::after{content:"+";margin-left:auto;font-size:1.7rem;line-height:1;color:var(--era);transition:transform .25s}
+.it.open>button::after{transform:rotate(45deg)}
+.it>button:focus-visible{outline:3px solid var(--era);outline-offset:-3px}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.it.open .bd{grid-template-rows:1fr}
+.bd>div{overflow:hidden}
+.bd p{margin:0;padding:0 1.2rem 1.1rem;color:var(--mut);max-width:62ch}
+.qn{color:var(--mut);font-weight:600;margin:0 0 .4rem}
+.qq{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.2;margin:0 0 1rem;font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.6rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--era)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:#1f9d6b;background:rgba(31,157,107,.16)}
+.opt.ko{border-color:#d64545;background:rgba(214,69,69,.16)}
+.opt.ok::before{content:"✓ "}
+.opt.ko::before{content:"✗ "}
+.ex{color:var(--mut);margin:.8rem 0}
+.nb{font:inherit;font-weight:700;background:var(--era);color:#0c0f2e;border:0;border-radius:99px;padding:.7rem 1.5rem;cursor:pointer}
+.res strong{display:block;font-size:clamp(3rem,9vw,6rem);line-height:1;color:var(--era)}
+#tg{position:fixed;z-index:7;top:calc(env(safe-area-inset-top,0px) + 22px);right:12px;font:inherit;font-weight:600;font-size:.9rem;background:#171b52;color:var(--fg);border:2px solid var(--line);border-radius:99px;padding:.35rem .9rem;cursor:pointer}
+#sc{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:44svh;overflow:auto;background:#171b52;border-top:4px solid var(--era);padding:1rem clamp(1.2rem,6vw,6rem) calc(1rem + env(safe-area-inset-bottom,0px));font-size:1.2rem;line-height:1.6;transform:translateY(105%);transition:transform .3s}
+#sc.show{transform:none}
+#sc:not(.show){visibility:hidden}
+#sc p{margin:0 0 .5rem;max-width:80ch}
+#sc .meta{color:var(--mut);font-size:.95rem}
+.ck{display:inline-block;background:var(--era);color:#0c0f2e;border-radius:99px;padding:0 .55rem;font-size:.8rem;font-weight:700;margin:0 .15rem;vertical-align:.08em}
+a{color:inherit}
+a.nb{display:inline-block;text-decoration:none;margin-top:.4rem}
+.nb.alt{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.end{padding:5rem clamp(1.2rem,6vw,6rem) 2rem;border-bottom:1px solid var(--line)}
+.ew{max-width:820px}
+.src{padding-left:1.3rem;display:grid;gap:.8rem}
+.src a{font-weight:600;text-underline-offset:3px}
+.end ul{padding-left:1.2rem;display:grid;gap:.6rem;color:var(--mut)}
+.src a:focus-visible,#cb a:focus-visible,footer a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+footer{padding:1.5rem clamp(1.2rem,6vw,6rem) 7rem;color:var(--mut);font-size:.95rem}
+#cb{--era:#8fb8ff;position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(640px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;background:#171b52;border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#cb[hidden]{display:none}
+#cb p{margin:0;flex:1 1 280px;font-size:.95rem}
+#cb div{display:flex;gap:.6rem}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 40% at 20% 30%,rgba(90,120,255,.35),transparent),radial-gradient(35% 35% at 80% 60%,rgba(170,90,255,.3),transparent);animation:dr 26s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate3d(6%,4%,0) scale(1.15)}}
+.slide.on .yr{background:linear-gradient(110deg,var(--era) 30%,#fff 48%,var(--era) 66%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--era) 50%,transparent));animation:sh 3.2s ease-out forwards}
+@keyframes sh{to{background-position:0% 0}}
+.it{position:relative}
+.it::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.it:hover::before{opacity:1}
+.it.open{box-shadow:0 0 0 1px var(--era),0 12px 40px -12px var(--era)}
+.it.open::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);animation:sw .9s ease-out 1 forwards}
+@keyframes sw{to{left:130%}}
+.bar a.on{box-shadow:0 0 14px var(--c)}
+:root[data-theme="light"]{--bg:#eef0ff;--fg:#14183a;--mut:#464c7c;--card:rgba(255,255,255,.72);--line:rgba(60,70,160,.25);color-scheme:light}
+:root[data-theme="light"] body{background:radial-gradient(900px 600px at 10% -5%,#b9c6ff 0,transparent 60%),radial-gradient(800px 700px at 100% 30%,#dcc4ff 0,transparent 55%),linear-gradient(180deg,#f3f5ff,#e6e0ff 55%,#eef0ff);background-color:var(--bg);background-attachment:fixed}
+:root[data-theme="light"] body::before{opacity:.45}
+:root[data-theme="light"] #sc,:root[data-theme="light"] #tg,:root[data-theme="light"] #th,:root[data-theme="light"] #cb{background:#fff}
+:root[data-theme="light"] #cb{--era:#3a55c4}
+:root[data-theme="light"] .nb,:root[data-theme="light"] .ck{color:#fff}
+:root[data-theme="light"] .nb.alt{color:var(--fg)}
+#th{position:fixed;z-index:7;top:calc(env(safe-area-inset-top,0px) + 22px);right:112px;font:inherit;font-weight:600;font-size:.9rem;background:#171b52;color:var(--fg);border:2px solid var(--line);border-radius:99px;padding:.35rem .9rem;cursor:pointer}
+@media (max-width:760px){.slide{grid-template-columns:1fr;align-items:start;padding-top:5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:no-preference){.hero h1{animation:in .9s ease-out both}@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<nav class="bar" id="bar" aria-label="Chronologie"></nav>
+<button id="tg" type="button">Texte · T</button>
+<main id="m"></main>
+<section class="end" id="sources">
+<div class="ew">
+<h2>Sources</h2>
+<p class="lead">Ressources utilisées pour préparer cet exposé. Les chiffres varient selon les historiens : compare toujours avec le cours et le manuel.</p>
+<ol class="src">
+<li><a href="https://www.universalis.fr/encyclopedie/guerre-civile-espagnole-1936-1939/" target="_blank" rel="noopener noreferrer">Encyclopædia Universalis, « Guerre civile espagnole (1936-1939) »</a></li>
+<li><a href="https://www.universalis.fr/encyclopedie/guerre-civile-espagnole-reperes-chronologiques/" target="_blank" rel="noopener noreferrer">Encyclopædia Universalis, « Guerre civile espagnole (repères chronologiques) », Olivier Compagnon</a></li>
+<li><a href="https://www.herodote.net/1936_le_choc_des_extremes-synthese-57-67.php" target="_blank" rel="noopener noreferrer">Hérodote.net, « La guerre d’Espagne (1936-1939) »</a></li>
+<li><a href="https://www.cvce.eu/content/publication/2010/5/11/c947b04e-af4b-40b0-81b6-69855ff47458/publishable_fr.pdf" target="_blank" rel="noopener noreferrer">Juan Carlos Pereira, « De la transition démocratique à l’adhésion de l’Espagne aux Communautés européennes (1975-1985) », CVCE</a></li>
+<li><a href="https://www.cidob.org/lider-politico/adolfo-suarez-gonzalez" target="_blank" rel="noopener noreferrer">CIDOB, biographie d’Adolfo Suárez González</a></li>
+<li><a href="https://www.bnf.fr/sites/default/files/2025-10/Biblio_Transition_democratique.pdf" target="_blank" rel="noopener noreferrer">BnF, « La transition démocratique en Espagne (1975-1978) », bibliographie sélective (2025)</a></li>
+</ol>
+</div>
+</section>
+<section class="end" id="confidentialite">
+<div class="ew">
+<h2>Politique de confidentialité</h2>
+<ul>
+<li><strong>Données personnelles :</strong> ce site est un projet scolaire. Il n’a ni compte, ni formulaire, et ne collecte aucune donnée personnelle.</li>
+<li><strong>Cookies :</strong> aucun cookie de suivi, de publicité ou de mesure d’audience. Ton choix dans le bandeau est seulement mémorisé dans ton navigateur (stockage local) pour ne pas te le redemander. Tu peux l’effacer en supprimant les données du site.</li>
+<li><strong>Police de caractères :</strong> le site charge la police Bricolage Grotesque depuis Google Fonts. Google peut donc recevoir ton adresse IP et des informations techniques sur ton navigateur, selon sa propre politique de confidentialité.</li>
+<li><strong>Liens externes :</strong> les sources mènent vers d’autres sites, qui ont leurs propres règles.</li>
+<li><strong>Tes droits (RGPD) :</strong> comme aucune donnée n’est collectée, il n’y a rien à consulter ni à supprimer. Pour toute question, contacte les auteurs de l’exposé : Élève 1 et Élève 2.</li>
+</ul>
+</div>
+</section>
+<footer>© 2026 · Exposé d’histoire : Espagne, 1936–1982 · <a href="#sources">Sources</a> · <a href="#confidentialite">Confidentialité</a></footer>
+<div id="cb" role="dialog" aria-label="Cookies et confidentialité" hidden>
+<p>Ce site n’utilise aucun cookie de suivi ni de publicité. Ton choix est seulement mémorisé dans ton navigateur. <a href="#confidentialite">Politique de confidentialité</a></p>
+<div><button class="nb" data-v="ok" type="button">Accepter</button><button class="nb alt" data-v="no" type="button">Refuser</button></div>
+</div>
+<aside id="sc" aria-live="polite"></aside>
+<script>
+(function(){
+var W=["","Élève 1","Élève 2"];
+var D=[
+{id:"s0",who:1,era:"#6b7684",t:"Introduction",hero:1,title:"Du franquisme à la démocratie",lead:"Espagne, 1936–1982 : d’une guerre civile et de près de quarante ans de dictature à une monarchie parlementaire.",time:"≈ 40 s",
+script:"Bonjour à tous. Aujourd’hui, nous allons vous raconter comment l’Espagne est passée d’une guerre civile et de près de quarante ans de dictature à une démocratie, entre 1936 et 1982. Nous nous partageons la parole : je présente la guerre civile et le régime de Franco, puis mon binôme vous parlera de la Transition démocratique. Nous avons aussi préparé deux quiz pour vous : un au milieu et un à la fin. Commençons."},
+{id:"s1a",who:1,era:"#ff8fa3",t:"1931–1936",yr:"1931",sub:"→ 1936 · La République",title:"Avant la guerre : une République fracturée",lead:"Pour comprendre 1936, il faut revenir sur cinq années de réformes et de tensions.",time:"≈ 1 min 30",
+items:[["14 avril 1931","Proclamation de la IIe République : le roi Alphonse XIII doit abandonner le pouvoir. Réformes en série : droit de vote des femmes, réforme agraire, école, autonomie de la Catalogne."],
+["Un pays fracturé","Grands propriétaires contre paysans sans terre, Église et armée contre les réformes, ouvriers qui se radicalisent. Les gouvernements changent vite et la violence politique monte."],
+["Octobre 1934","Soulèvement des mineurs des Asturies, écrasé par l’armée. Il durcit les deux camps."],
+["16 février 1936","Victoire du Front populaire, coalition des gauches. Grèves, attentats et assassinats se multiplient jusqu’au soulèvement de juillet."]],
+script:"Pour comprendre 1936, il faut d’abord revenir cinq ans en arrière. (clic 1) Le 14 avril 1931, l’Espagne devient une République : le roi Alphonse XIII doit quitter le pouvoir. Le nouveau régime lance de grandes réformes : droit de vote des femmes, réforme agraire, développement de l’école, autonomie pour la Catalogne. (clic 2) Mais le pays est profondément divisé. Les grands propriétaires s’opposent aux paysans sans terre, l’Église et l’armée refusent beaucoup de réformes, et les ouvriers se radicalisent. Les gouvernements se succèdent et la violence politique augmente. (clic 3) En octobre 1934, les mineurs des Asturies se soulèvent. L’armée écrase la révolte, ce qui durcit encore les deux camps. (clic 4) En février 1936, le Front populaire, une coalition de gauche, remporte les élections. Dans les mois qui suivent, grèves, attentats et assassinats se multiplient, et certains militaires préparent un soulèvement."},
+{id:"s1",who:1,era:"#d9372b",t:"1936–1939",yr:"1936",sub:"→ 1939 · Guerre civile",title:"Un coup d’État qui devient une guerre",lead:"Un soulèvement militaire contre la République coupe l’Espagne en deux.",time:"≈ 1 min",
+items:[["17–18 juillet 1936","Une partie de l’armée se soulève contre la IIe République, élue en février par le Front populaire. Franco devient chef de l’État nationaliste le 1er octobre."],
+["Deux camps","Républicains (gouvernement, gauches, syndicats) contre nationalistes (armée, Église, Phalange). L’Allemagne et l’Italie aident Franco, l’URSS et les Brigades internationales aident la République. La France et le Royaume-Uni restent « non-interventionnistes »."],
+["26 avril 1937","Bombardement de Guernica par l’aviation allemande, devenu un symbole mondial."],
+["1er avril 1939","Victoire de Franco. Au moins 600 000 victimes civiles et militaires selon l’Encyclopædia Universalis (les estimations varient), et des centaines de milliers d’exilés."]],
+script:"Voyons maintenant la guerre elle-même. (clic 1) Le 17 juillet 1936, une partie de l’armée se soulève contre la République, élue quelques mois plus tôt par le Front populaire. Le coup d’État échoue à moitié : le pays se coupe en deux. (clic 2) D’un côté les républicains, de l’autre les nationalistes du général Franco, soutenus par l’Allemagne et l’Italie. La France et le Royaume-Uni, eux, ne bougent pas. (clic 3) En 1937, le bombardement de Guernica par l’aviation allemande choque le monde entier. (clic 4) Le 1er avril 1939, Franco gagne. Bilan : au moins 600 000 victimes, civiles et militaires, et des centaines de milliers d’exilés."},
+{id:"s2",who:1,era:"#7a8696",t:"1939–1959",yr:"1939",sub:"→ 1959 · Dictature",title:"Le régime franquiste s’installe",lead:"Franco, le « Caudillo », concentre tous les pouvoirs.",time:"≈ 1 min",
+items:[["Pouvoir et idéologie","Parti unique (la Phalange), censure, culte du chef et « national-catholicisme » : l’Église encadre l’éducation et la morale."],
+["Répression","Exécutions, prisons et camps de travail pour les vaincus. Le catalan, le basque et le galicien sont bannis de la vie publique."],
+["Autarcie","Années 1940 d’isolement, de pénurie et de rationnement, surnommées « les années de la faim »."],
+["1953 – 1955","Guerre froide oblige : accords avec les États-Unis, concordat avec le Vatican, puis entrée à l’ONU."]],
+script:"Passons au régime que Franco met en place après sa victoire. (clic 1) Franco, le Caudillo, a tous les pouvoirs. Un seul parti est autorisé, la presse est censurée et l’Église encadre l’école et la morale : c’est le « national-catholicisme ». (clic 2) Les vaincus sont durement réprimés : exécutions, prisons, camps de travail. Les langues comme le catalan, le basque ou le galicien sont interdites dans la vie publique. (clic 3) Dans les années 1940, l’Espagne vit en autarcie, isolée, dans la misère : on parle des « années de la faim ». (clic 4) Avec la guerre froide, Franco devient utile aux Occidentaux : accords avec les États-Unis et concordat avec le Vatican en 1953, entrée à l’ONU en 1955."},
+{id:"s2a",who:1,era:"#c3d0e0",t:"Vie sous Franco",yr:"Au quotidien",w:1,sub:"Années 1940–1950",title:"Vivre sous Franco",lead:"Le régime contrôle aussi la vie quotidienne, la culture et la mémoire.",time:"≈ 1 min 30",
+items:[["Les femmes","Rôle réduit au foyer et à la famille. Jusqu’en 1975, une femme mariée a besoin de l’autorisation de son mari pour de nombreux actes (travail, contrats)."],
+["L’exil","Dès 1939, des centaines de milliers d’Espagnols passent la frontière française, souvent internés dans des camps (Argelès-sur-Mer). D’autres trouvent refuge au Mexique."],
+["Résister","Dans les montagnes, des guérilleros (les « maquis ») poursuivent la lutte armée dans les années 1940, puis sont écrasés."],
+["Culture et langues","Censure des livres, de la presse et du cinéma. Une seule identité autorisée : espagnole, catholique et unie derrière Franco."]],
+script:"Mais comment vit-on en Espagne sous Franco ? (clic 1) Les femmes sont renvoyées au foyer et à la famille. Jusqu’en 1975, une femme mariée a besoin de l’autorisation de son mari pour de nombreux actes, comme travailler ou signer un contrat. (clic 2) Dès 1939, des centaines de milliers d’Espagnols fuient vers la France, où beaucoup sont enfermés dans des camps, comme à Argelès-sur-Mer. D’autres trouvent refuge au Mexique. (clic 3) Certains continuent pourtant le combat : dans les montagnes, des guérilleros, les « maquis », résistent pendant les années 1940, avant d’être écrasés. (clic 4) Enfin, tout est contrôlé : livres, presse et cinéma sont censurés. Il n’existe qu’une seule identité autorisée : espagnole, catholique et unie derrière Franco."},
+{id:"s3",who:1,era:"#d99a00",t:"1959–1975",yr:"1959",sub:"→ 1975 · Miracle et fin",title:"Le miracle économique, puis la fin du régime",lead:"L’économie s’ouvre, la société change, le régime vieillit.",time:"≈ 1 min",
+items:[["1959","Plan de stabilisation, mené par des technocrates proches de l’Opus Dei : forte croissance, tourisme de masse, émigration vers l’Europe."],
+["Une société qui change","Villes qui grossissent, classes moyennes, grèves ouvrières, mouvement étudiant, nationalismes catalan et basque. L’ETA est fondée en 1959."],
+["1969 – 1973","1969 : Franco désigne Juan Carlos comme successeur. 20 décembre 1973 : le Premier ministre Carrero Blanco est tué par l’ETA."],
+["20 novembre 1975","Mort de Franco."]],
+script:"À la fin des années 1950, le régime change de méthode. (clic 1) En 1959, le plan de stabilisation ouvre l’économie. Tourisme, industrie, émigration : c’est le « miracle espagnol ». (clic 2) La société change plus vite que le régime. Les villes grossissent, la classe moyenne apparaît, et la contestation grandit : grèves, étudiants, nationalistes, et l’ETA, fondée en 1959. (clic 3) En 1969, Franco désigne Juan Carlos pour lui succéder. En 1973, son Premier ministre Carrero Blanco est tué par l’ETA. (clic 4) Le 20 novembre 1975, Franco meurt. Avant de passer la parole à mon binôme, voici notre premier quiz."},
+{id:"q1",who:1,era:"#0f7c91",t:"Quiz 1",yr:"Quiz 1",w:1,sub:"Pause pour la classe",title:"Avez-vous suivi ?",lead:"Trois questions sur la guerre civile et le franquisme.",time:"≈ 2 min",
+script:"Premier quiz : trois questions pour vérifier que vous avez suivi. Je lis la question, vous répondez, puis nous donnons la correction.",
+qs:[{q:"Quelle ville, bombardée en 1937 par l’aviation allemande, est devenue un symbole de la guerre civile ?",o:["Madrid","Guernica","Barcelone","Séville"],a:1,e:"Guernica, au Pays basque, bombardée le 26 avril 1937."},
+{q:"Que désigne le « national-catholicisme » sous Franco ?",o:["Un parti d’opposition catholique","Une alliance militaire avec le Vatican","Le rôle central de l’Église dans l’éducation et la morale","Un mouvement chrétien de gauche"],a:2,e:"L’Église encadrait l’école, la morale et la vie sociale."},
+{q:"Quel événement a lieu le 20 novembre 1975 ?",o:["La mort de Franco","L’attentat contre Carrero Blanco","La légalisation du Parti communiste","Le référendum sur la Constitution"],a:0,e:"Franco meurt, ce qui ouvre la voie à la Transition."}]},
+{id:"s4a",who:2,era:"#ff9f6b",t:"1975–1976",yr:"1976",sub:"Les blocages",title:"Le franquisme sans Franco ?",lead:"Franco est mort, mais son système est encore là. Rien n’est joué.",time:"≈ 1 min 30",
+items:[["Un roi, un chef de gouvernement franquiste","Juan Carlos est roi, mais garde d’abord Arias Navarro, l’ancien chef du gouvernement de Franco. Les réformes promises restent timides."],
+["La pression de la rue","Grèves massives et manifestations pour l’amnistie et la liberté. À Vitoria, en mars 1976, la police tue cinq ouvriers en grève."],
+["Le déblocage","Juillet 1976 : Suárez remplace Arias Navarro. 18 novembre 1976 : les Cortès franquistes votent la loi pour la réforme politique, donc leur propre disparition."],
+["Violences et peur","Attentats de l’ETA et de l’extrême droite. En janvier 1977, cinq avocats du travail sont assassinés à Madrid (massacre d’Atocha)."]],
+script:"Merci. Je vous présente la Transition, c’est-à-dire le passage de la dictature à la démocratie. Au départ, rien n’est joué. (clic 1) Juan Carlos est roi, mais il garde d’abord Arias Navarro, l’ancien chef du gouvernement de Franco. Les réformes promises restent très timides. (clic 2) Dans la rue, la pression monte : grèves massives, manifestations pour l’amnistie et la liberté. À Vitoria, en mars 1976, la police tue cinq ouvriers en grève. (clic 3) Le déblocage vient en juillet 1976, quand Suárez remplace Arias Navarro. Le 18 novembre, les Cortès franquistes votent la loi pour la réforme politique : elles votent en fait leur propre disparition. (clic 4) Mais la violence ne s’arrête pas : attentats de l’ETA et de l’extrême droite, et en janvier 1977, cinq avocats du travail sont assassinés à Madrid. La démocratie se construit sous la menace."},
+{id:"s4",who:2,era:"#9b6bff",t:"1975–1977",yr:"1975",sub:"→ 1977 · Transition",title:"Changer la loi par la loi",lead:"La démocratie est construite depuis l’intérieur du système franquiste.",time:"≈ 1 min",
+items:[["1975 – 1976","22 novembre 1975 : Juan Carlos devient roi. Juillet 1976 : Adolfo Suárez dirige le gouvernement. Décembre 1976 : référendum sur la loi pour la réforme politique."],
+["Avril 1977","Légalisation du Parti communiste, symbole fort du changement."],
+["15 juin 1977","Premières élections libres depuis 1936. L’UCD de Suárez arrive en tête."],
+["Automne 1977","Pactes de la Moncloa (accords économiques et sociaux) et loi d’amnistie."]],
+script:"Place maintenant aux grandes étapes du changement. (clic 1) Le 22 novembre 1975, Juan Carlos devient roi. En juillet 1976, il nomme Adolfo Suárez à la tête du gouvernement. Les Cortès franquistes votent une loi qui prépare la démocratie, approuvée par référendum en décembre 1976 : on change la loi par la loi, sans rupture brutale. (clic 2) En avril 1977, le Parti communiste est légalisé, un geste très fort. (clic 3) Le 15 juin 1977 ont lieu les premières élections libres depuis 1936. (clic 4) À l’automne, les Pactes de la Moncloa stabilisent l’économie et la loi d’amnistie est votée."},
+{id:"s5a",who:2,era:"#f2d16b",t:"Moncloa et amnistie",yr:"Octobre 1977",w:1,sub:"Zoom : le prix du consensus",title:"Deux textes pour la paix civile",lead:"À l’automne 1977, la jeune démocratie choisit le compromis.",time:"≈ 1 min 30",
+items:[["Les Pactes de la Moncloa","Signés en octobre 1977 par le gouvernement, les partis et les syndicats. Objectif : freiner l’inflation et la crise économique, en échange de réformes sociales et politiques."],
+["La loi d’amnistie","Votée le 14 octobre 1977 par une très large majorité. Elle libère les prisonniers politiques, mais couvre aussi les crimes de la dictature."],
+["Le retour de Tarradellas","Josep Tarradellas, président en exil de la Généralité de Catalogne, revient à Barcelone en octobre 1977 : l’autonomie catalane est rétablie."],
+["Un compromis discuté","Pour certains, c’est le prix de la paix civile. Pour d’autres, le début d’un « pacte d’oubli » qui a empêché de juger les crimes du franquisme."]],
+script:"Zoomons sur deux textes de l’automne 1977. (clic 1) Les Pactes de la Moncloa sont signés en octobre par le gouvernement, les partis et les syndicats. L’objectif est de freiner l’inflation et la crise économique, en échange de réformes sociales et politiques. (clic 2) Le 14 octobre, le Parlement vote la loi d’amnistie à une très large majorité. Elle libère les prisonniers politiques, mais elle protège aussi les responsables des crimes de la dictature. (clic 3) Le même mois, Josep Tarradellas, président en exil de la Catalogne, revient à Barcelone : l’autonomie catalane est rétablie. (clic 4) Ce compromis reste discuté : pour certains, c’est le prix de la paix civile ; pour d’autres, le début d’un « pacte d’oubli ». Nous y reviendrons en conclusion."},
+{id:"s5",who:2,era:"#1fa37f",t:"1978",yr:"1978",sub:"La Constitution",title:"Une Constitution de consensus",lead:"Écrite par des députés de gauche, de droite et du centre.",time:"≈ 1 min",
+items:[["6 décembre 1978","Référendum : la Constitution est approuvée à une très large majorité."],
+["Monarchie parlementaire","Le roi règne, ce sont les Cortès et le gouvernement qui gouvernent."],
+["Droits et libertés","Suffrage universel, libertés publiques, pluralisme politique. Plus de religion d’État."],
+["L’État des autonomies","Statuts de la Catalogne et du Pays basque en 1979, puis 17 communautés autonomes au total."]],
+script:"Il faut ensuite donner un cadre au nouveau régime : la Constitution. (clic 1) Elle est approuvée par référendum le 6 décembre 1978 à une très large majorité. (clic 2) L’Espagne devient une monarchie parlementaire : le roi règne, mais ce sont les Cortès et le gouvernement qui gouvernent. (clic 3) La Constitution garantit les libertés publiques et le pluralisme, et il n’y a plus de religion d’État. (clic 4) Enfin, les régions obtiennent une autonomie : la Catalogne et le Pays basque dès 1979, puis 17 communautés autonomes."},
+{id:"s6",who:2,era:"#3b7de0",t:"1981–1982",yr:"1981",sub:"→ 1982 · Consolidation",title:"La démocratie résiste, puis s’installe",lead:"Une tentative de coup d’État, puis la première alternance.",time:"≈ 1 min 30",
+items:[["23 février 1981","Le lieutenant-colonel Tejero entre armé au Congrès des députés. Dans la nuit, le roi condamne le coup d’État à la télévision : il échoue."],
+["Mai 1982","L’Espagne adhère à l’OTAN."],
+["28 octobre 1982","Victoire du PSOE de Felipe González : première alternance entre droite et gauche."],
+["Une démocratie installée","Le PSOE obtient la majorité absolue. Le 1er janvier 1986, l’Espagne entre dans la Communauté européenne : elle retrouve sa place parmi les démocraties d’Europe."]],
+script:"La démocratie est encore fragile. (clic 1) Le 23 février 1981, le lieutenant-colonel Tejero entre armé dans le Congrès des députés. Dans la nuit, le roi condamne le coup d’État à la télévision, et il échoue. (clic 2) En mai 1982, l’Espagne entre dans l’OTAN. (clic 3) Le 28 octobre 1982, le PSOE de Felipe González gagne les élections : première alternance entre la droite et la gauche, la démocratie est consolidée. (clic 4) Avec la majorité absolue du PSOE, la démocratie est installée. En 1986, l’Espagne entre dans la Communauté européenne : elle retrouve sa place parmi les démocraties d’Europe. Mais que reste-t-il de cette histoire aujourd’hui ?"},
+{id:"s7",who:2,era:"#ff8fd0",t:"Aujourd’hui",yr:"Et après ?",w:1,sub:"Mémoire et héritage",title:"Un héritage qui reste discuté",lead:"Près de cinquante ans plus tard, la mémoire de cette période reste un sujet politique.",time:"≈ 1 min 30",
+items:[["Un modèle admiré","La Transition est souvent citée en exemple : un passage à la démocratie sans nouvelle guerre civile, mené par le roi, d’anciens franquistes et l’opposition."],
+["Un compromis critiqué","Des historiens et des associations de victimes dénoncent l’absence de justice. Des fosses communes n’ont toujours pas été ouvertes."],
+["Lois de mémoire","Loi de mémoire historique en 2007 pour reconnaître les victimes, loi de mémoire démocratique en 2022 qui va plus loin."],
+["2019","Le corps de Franco est exhumé du Valle de los Caídos, un monument où reposent aussi des dizaines de milliers de victimes de la guerre."]],
+script:"Pour finir, que reste-t-il de cette histoire aujourd’hui ? (clic 1) La Transition est souvent citée en exemple : un passage à la démocratie sans nouvelle guerre civile, mené par le roi, des anciens franquistes et l’opposition. (clic 2) Mais elle est aussi critiquée : des historiens et des associations de victimes dénoncent l’absence de justice, et des fosses communes n’ont toujours pas été ouvertes. (clic 3) L’Espagne a voté une loi de mémoire historique en 2007, puis une loi de mémoire démocratique en 2022. (clic 4) En 2019, le corps de Franco est exhumé du Valle de los Caídos, un monument où reposent aussi des dizaines de milliers de victimes de la guerre. Pour conclure : la Transition est-elle un modèle ou un compromis discutable ? À vous de nous dire ce que vous en pensez, mais avant, place au quiz final."},
+{id:"q2",who:2,era:"#0f7c91",t:"Quiz final",yr:"Quiz 2",w:1,sub:"Quiz final",title:"Et maintenant, à vous !",lead:"Quatre questions sur l’ensemble de l’exposé.",time:"≈ 3 min",
+script:"Place au quiz final : quatre questions sur tout l’exposé. Merci pour votre attention. Nous répondons ensuite à vos questions.",
+qs:[{q:"En quelle année ont lieu les premières élections libres depuis 1936 ?",o:["1975","1977","1978","1982"],a:1,e:"Le 15 juin 1977, avec une victoire de l’UCD d’Adolfo Suárez."},
+{q:"Quel régime la Constitution de 1978 établit-elle ?",o:["Une république fédérale","Une monarchie absolue","Une monarchie parlementaire","Un régime présidentiel"],a:2,e:"Le roi règne, mais le pouvoir revient aux Cortès et au gouvernement."},
+{q:"Comment le coup d’État du 23 février 1981 échoue-t-il ?",o:["Le roi le condamne à la télévision et le putsch s’effondre","Le gouvernement négocie avec Tejero","Une grève générale paralyse le pays","L’OTAN intervient"],a:0,e:"Dans la nuit, Juan Carlos s’adresse au pays et condamne le coup d’État."},
+{q:"Quel parti gagne les élections d’octobre 1982 ?",o:["L’UCD de Suárez","Le PCE","Le PSOE de Felipe González","Alianza Popular"],a:2,e:"C’est la première alternance de gauche depuis la fin de la dictature."}]}
+];
+var LT={"#d9372b":"#ff6b5e","#7a8696":"#b4c0d0","#d99a00":"#ffc83d","#9b6bff":"#c9acff","#1fa37f":"#4fe0b6","#3b7de0":"#82b6ff","#0f7c91":"#3fd0e8","#6b7684":"#b4c0d0"};
+D.forEach(function(d){d.era=LT[d.era]||d.era});
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var M=document.getElementById("m"),bar=document.getElementById("bar"),sc=document.getElementById("sc"),tg=document.getElementById("tg"),secs=[],links=[],cur=0;
+function cnt(s){var c=s.querySelector(".cnt");if(c)c.textContent=s.querySelectorAll(".it.open").length+" / "+s.querySelectorAll(".it").length+" révélés"}
+function quiz(d){
+var i=0,pts=0,box=E("div","qz");
+function draw(){
+box.innerHTML="";
+var n=d.qs.length;
+if(i>=n){
+var r=E("div","res","<strong>"+pts+" / "+n+"</strong><p class=\"lead\">"+(pts===n?"Sans faute, bravo !":"Merci d’avoir joué !")+"</p>");
+var b=E("button","nb","Rejouer");b.type="button";b.onclick=function(){i=0;pts=0;draw()};
+r.appendChild(b);box.appendChild(r);if(pts===n)setTimeout(function(){burst(innerWidth/2,innerHeight/3,40)},250);return}
+var q=d.qs[i],lock=false,opts=[];
+box.appendChild(E("p","qn","Question "+(i+1)+" sur "+n));
+box.appendChild(E("h3","qq",q.q));
+q.o.forEach(function(o,k){
+var b=E("button","opt",o);b.type="button";opts.push(b);
+b.onclick=function(){
+if(lock)return;lock=true;if(k===q.a){pts++;var rc=b.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+rc.height/2)}
+opts.forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===k)x.classList.add("ko")});
+box.appendChild(E("p","ex",q.e));
+var nx=E("button","nb",i+1<n?"Question suivante":"Voir le score");nx.type="button";
+nx.onclick=function(){i++;draw()};box.appendChild(nx)};
+box.appendChild(b)});
+}
+draw();return box}
+D.forEach(function(d,i){
+var s=E("section","slide"+(d.hero?" hero":"")+(d.qs?" qs":""));
+s.id=d.id;s.style.setProperty("--era",d.era);
+if(d.hero){
+s.appendChild(E("div",0,"<span class=\"who\">Élève 1 et Élève 2</span><h1>"+d.title+"</h1><p class=\"lead\">"+d.lead+"</p><p class=\"hint\">Espace ou → : révéler la suite · ← : revenir · T : afficher le texte à lire</p>"));
+}else{
+var L=E("div","lc","<span class=\"who\">"+W[d.who]+"</span><div class=\"yr"+(d.w?" w":"")+"\">"+d.yr+"</div><div class=\"sub\">"+d.sub+"</div>"+(d.items?"<div class=\"cnt\"></div>":""));
+var R=E("div","rc","<h2>"+d.title+"</h2><p class=\"lead\">"+d.lead+"</p>");
+if(d.items){
+d.items.forEach(function(it){
+var x=E("div","it"),b=E("button",0,it[0]);b.type="button";b.setAttribute("aria-expanded","false");
+x.appendChild(b);x.appendChild(E("div","bd","<div><p>"+it[1]+"</p></div>"));
+b.onclick=function(e){var o=x.classList.toggle("open");b.setAttribute("aria-expanded",o);cnt(s);if(e.detail)b.blur()};
+R.appendChild(x)})}
+if(d.qs)R.appendChild(quiz(d));
+s.appendChild(L);s.appendChild(R);cnt(s)}
+M.appendChild(s);secs.push(s);
+var a=E("a");a.href="#"+d.id;a.style.setProperty("--c",d.era);a.title=d.t;a.setAttribute("aria-label",d.t);bar.appendChild(a);links.push(a)});
+function show(i){
+cur=i;var d=D[i];
+secs.forEach(function(s,j){s.classList.toggle("on",i===j)});
+links.forEach(function(l,j){l.classList.toggle("on",i===j)});
+sc.style.setProperty("--era",ec(i));
+sc.innerHTML="<p class=\"meta\"><b>"+W[d.who]+"</b> · "+d.time+"</p><p>"+d.script.replace(/\(clic (\d)\)/g,"<span class=\"ck\">clic $1</span>")+"</p>"}
+show(0);
+if("IntersectionObserver" in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(secs.indexOf(e.target))})},{rootMargin:"-45% 0px -45% 0px"});
+secs.forEach(function(s){io.observe(s)})}
+function go(i){if(i>=0&&i<secs.length)secs[i].scrollIntoView({behavior:"smooth"})}
+function next(){
+var s=secs[cur],h=s.querySelectorAll(".it:not(.open)");
+if(h.length){h[0].classList.add("open");h[0].firstChild.setAttribute("aria-expanded","true");cnt(s)}
+else if(!s.classList.contains("qs")||s.querySelector(".res"))go(cur+1)}
+function prev(){
+var s=secs[cur],o=s.querySelectorAll(".it.open");
+if(o.length){var l=o[o.length-1];l.classList.remove("open");l.firstChild.setAttribute("aria-expanded","false");cnt(s)}
+else go(cur-1)}
+function toggle(){sc.classList.toggle("show")}
+tg.onclick=toggle;
+var DK={"#ff6b5e":"#d9372b","#b4c0d0":"#5b6677","#ffc83d":"#b87a00","#c9acff":"#7a4de0","#4fe0b6":"#128a68","#82b6ff":"#2f64c4","#3fd0e8":"#0f7c91","#ff8fa3":"#c93a63","#c3d0e0":"#5b6677","#ff9f6b":"#c2571a","#f2d16b":"#9a7500","#ff8fd0":"#b8328c"};
+function ec(i){return document.documentElement.getAttribute("data-theme")==="light"?(DK[D[i].era]||D[i].era):D[i].era}
+var th=E("button",null,"Clair");th.id="th";th.type="button";document.body.appendChild(th);
+th.onclick=function(){
+var l=document.documentElement.getAttribute("data-theme")!=="light";
+document.documentElement.setAttribute("data-theme",l?"light":"dark");
+th.textContent=l?"Sombre":"Clair";
+secs.forEach(function(s,i){s.style.setProperty("--era",ec(i));links[i].style.setProperty("--c",ec(i))});
+sc.style.setProperty("--era",ec(cur))};
+function burst(x,y,n){
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var cs=["#ffc83d","#ff6b5e","#4fe0b6","#82b6ff","#c9acff","#ffffff"];
+for(var i=0;i<(n||18);i++){(function(p,a,d){
+p.style.cssText="position:fixed;left:"+x+"px;top:"+y+"px;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:20;background:"+cs[i%cs.length];
+document.body.appendChild(p);
+p.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d+80)+"px) rotate("+Math.random()*540+"deg)",opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=function(){p.remove()};
+})(document.createElement("i"),Math.random()*6.28,60+Math.random()*140)}}
+M.addEventListener("pointermove",function(e){var t=e.target.closest&&e.target.closest(".it");if(t){var r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")}});
+var hi=document.querySelector(".hero .hint");
+if(hi){var gb=E("a","nb go","Commencer l’exposé");gb.href="#s1";hi.parentNode.insertBefore(gb,hi)}
+var cb=document.getElementById("cb"),seen=null;
+try{seen=localStorage.getItem("cb")}catch(x){}
+if(!seen)cb.hidden=false;
+cb.onclick=function(e){var v=e.target.getAttribute&&e.target.getAttribute("data-v");if(!v)return;try{localStorage.setItem("cb",v)}catch(x){}cb.hidden=true};
+document.addEventListener("keydown",function(e){
+if(e.ctrlKey||e.metaKey||e.altKey)return;
+if(e.key==="ArrowRight"||(e.key===" "&&!(e.target.closest&&e.target.closest("button")))){e.preventDefault();next()}
+else if(e.key==="ArrowLeft"){e.preventDefault();prev()}
+else if(e.key==="t"||e.key==="T")toggle()});
+})();
+</script>
+</body>
+</html>
